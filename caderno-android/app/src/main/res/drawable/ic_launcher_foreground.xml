@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- folha do caderno -->
+    <path android:fillColor="#FFFFFCF5"
+        android:pathData="M36,30h36a4,4 0 0 1 4,4v40a4,4 0 0 1 -4,4h-36a4,4 0 0 1 -4,-4v-40a4,4 0 0 1 4,-4z" />
+    <!-- margem -->
+    <path android:fillColor="#FFEE6C4D" android:pathData="M42,30h1.6v48h-1.6z" />
+    <!-- linhas -->
+    <path android:fillColor="#FF98C1D9" android:pathData="M46,42h24v1.6h-24z" />
+    <path android:fillColor="#FF98C1D9" android:pathData="M46,50h24v1.6h-24z" />
+    <path android:fillColor="#FF98C1D9" android:pathData="M46,58h24v1.6h-24z" />
+    <path android:fillColor="#FF98C1D9" android:pathData="M46,66h16v1.6h-16z" />
+    <!-- espiral -->
+    <path android:fillColor="#FF293241" android:pathData="M30,36h6v3h-6z" />
+    <path android:fillColor="#FF293241" android:pathData="M30,46h6v3h-6z" />
+    <path android:fillColor="#FF293241" android:pathData="M30,56h6v3h-6z" />
+    <path android:fillColor="#FF293241" android:pathData="M30,66h6v3h-6z" />
+</vector>
