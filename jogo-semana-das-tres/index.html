@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Semana das Três</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  warm, playful, encouraging: a Friday night café game for English learners
+   IDEA   the café table menu card: each scene is a storyboard frame, each answer a cup
+   PICTURE the storyboard panel itself, large, with the speaking girl's sprite at its edge
+   COLOUR night-café plum ground, lavender support, coral accent, mustard for the cups
+   TYPE   Fredoka for titles and buttons, Nunito for reading; LAYOUT frame left, dialogue right, stacked under 860px */
+:root{color-scheme:dark;--bg:#22132c;--bg2:#2f1a3c;--card:#3a2249;--line:#5a3a6e;--ink:#fbf1e6;--soft:#d9c6e8;--lav:#b79ad9;--coral:#f0785a;--mus:#f2c14e;--ok:#5fd39a;--bad:#ff8a7a;--teal:#1f6f6a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 80% -10%,#4a2a5e 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,button,.tag{font-family:Fredoka,Nunito,system-ui,sans-serif}
+button{font:inherit;font-family:Fredoka,Nunito,sans-serif;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px}
+header h1{font-size:24px;margin:0;line-height:1.05;font-weight:700}
+header h1 small{display:block;font:600 13px Nunito,sans-serif;color:var(--soft)}
+.hud{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.pill b{color:var(--mus)}
+.ghost{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600}
+.ghost:hover{border-color:var(--lav)}
+.bar{height:8px;background:var(--bg2);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--mus));transition:width .4s}
+.game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 18px 40px #0008;aspect-ratio:509/337;border:3px solid #120a17}
+.stage img.panel{width:100%;height:100%;object-fit:cover;display:block;animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.cap{position:absolute;left:12px;top:12px;background:#120a17d9;padding:5px 12px;border-radius:999px;font:600 13px Fredoka,sans-serif;color:var(--mus)}
+.chap{position:absolute;right:12px;bottom:12px;background:var(--coral);color:#2a0f08;padding:4px 12px;border-radius:999px;font:700 13px Fredoka,sans-serif}
+.talk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 40px #0006;position:relative}
+.who{display:flex;gap:14px;align-items:flex-end;margin-bottom:10px}
+.por{width:92px;height:112px;flex:none;border-radius:14px;background:linear-gradient(#5a3a6e,#2f1a3c);overflow:hidden;border:2px solid var(--line)}
+.por img{width:100%;height:190%;object-fit:cover;object-position:50% 0;display:block}
+.por.nar{display:grid;place-items:center;font:700 34px Fredoka;color:var(--lav)}
+.who h2{margin:0;font-size:22px;line-height:1.1}
+.who p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.say{font:600 clamp(20px,2.3vw,26px)/1.35 Nunito,sans-serif;margin:6px 0 4px}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px dashed var(--mus);color:var(--mus);text-align:center;padding:0 4px}
+.gap.ok{border-color:var(--ok);color:var(--ok);border-bottom-style:solid}
+.gap.bad{border-color:var(--bad);color:var(--bad)}
+.verb{display:inline-block;font:600 14px Fredoka;background:var(--teal);border-radius:8px;padding:1px 8px;vertical-align:middle;margin-left:4px}
+.pt{color:var(--soft);font-size:15px;margin:2px 0 12px;font-style:italic}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:12px 10px;min-height:52px;font-size:18px;font-weight:600;text-align:left;display:flex;gap:10px;align-items:center;transition:transform .12s,border-color .12s}
+.opt:hover:not(:disabled){border-color:var(--lav);transform:translateY(-2px)}
+.opt kbd{font:700 12px Nunito;background:#0004;border-radius:6px;padding:2px 7px;color:var(--soft)}
+.opt.ok{border-color:var(--ok);background:#1f4a39}
+.opt.bad{border-color:var(--bad);background:#5a2730}
+.opt:disabled{cursor:default}
+.line,.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:8px;border-radius:14px}
+.line{background:#0003;border:2px dashed var(--line);margin-bottom:10px}
+.line.ok{border-color:var(--ok)}.line.bad{border-color:var(--bad)}
+.w{background:var(--lav);color:#24123a;border-radius:10px;padding:8px 13px;font:600 18px Fredoka;min-height:44px}
+.bank .w{background:var(--mus);color:#3a2504}
+.w.used{visibility:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.btn{background:var(--coral);color:#2a0f08;border-radius:999px;padding:11px 22px;min-height:46px;font-weight:700;font-size:17px;box-shadow:0 4px 0 #a2412b}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a2412b}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg2);border-left:5px solid var(--lav);display:none}
+.fb.show{display:block}.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.fb h3{margin:0 0 4px;font-size:18px}
+.fb p{margin:0}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hop{animation:hp .45s}@keyframes hp{40%{transform:translateY(-8px)}}
+.screen{display:none}.screen.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-top:10px}
+.hero h1{font-size:clamp(38px,5.5vw,60px);line-height:1.02;margin:0 0 10px;text-wrap:balance}
+.hero p{font-size:17px;max-width:34em;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.tag{background:var(--bg2);border:1px solid var(--line);color:var(--mus);border-radius:999px;padding:5px 12px;font-weight:600;font-size:15px}
+.bench{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:2%;padding:20px 4% 0;min-height:300px}
+.bench::before{content:"";position:absolute;left:0;right:0;bottom:22%;height:46%;background:linear-gradient(#6b3f84,#4a2a5e);border-radius:40px 40px 14px 14px;box-shadow:inset 0 6px 0 #8a5aa5}
+.bench::after{content:"";position:absolute;left:3%;right:3%;bottom:0;height:8%;background:#160c1d;border-radius:50%;filter:blur(6px)}
+.bench img{position:relative;z-index:1;width:30%;height:auto;filter:drop-shadow(0 10px 8px #0007)}
+.bench img:nth-child(2){width:31%}
+.ends{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.big{font:700 clamp(44px,7vw,72px)/1 Fredoka;color:var(--mus);margin:4px 0}
+.cups{font-size:30px;letter-spacing:4px;color:var(--mus)}
+.meter{margin:10px 0}.meter div{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.meter span{display:block;height:12px;background:var(--bg2);border-radius:9px;overflow:hidden;margin-top:4px}
+.meter span i{display:block;height:100%;background:var(--lav)}
+.miss{list-style:none;padding:0;margin:0}.miss li{background:var(--bg2);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.miss b{color:var(--ok)}.miss s{color:var(--bad)}
+dialog{max-width:min(720px,94vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px}
+dialog::backdrop{background:#0009}
+dialog h2{margin:0 0 6px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rule{background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:15px}
+.rule h3{margin:0 0 4px;color:var(--mus);font-size:18px}
+.rule p{margin:4px 0}.rule em{color:var(--lav);font-style:normal;font-weight:800}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:860px){.game,.hero,.ends{grid-template-columns:minmax(0,1fr)}.hero .bench{order:-1;min-height:220px}}
+@media(max-width:600px){.opts,.rules{grid-template-columns:minmax(0,1fr)}.por{width:72px;height:88px}.hud{margin-left:0}.say{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="start" class="screen on">
+  <div class="hero">
+    <div>
+      <h1>A Semana das Três</h1>
+      <p>Sexta-feira à noite, Bia, Lara e Nina se encontram no café de sempre para contar como foi a semana. Ajude as três a contar suas histórias em inglês usando o passado.</p>
+      <div class="chips"><span class="tag">was</span><span class="tag">were</span><span class="tag">did</span><span class="tag">didn't</span><span class="tag">simple past</span></div>
+      <div class="acts">
+        <button class="btn" id="go">Começar</button>
+        <button class="ghost" data-open="guide">Revisar a gramática</button>
+      </div>
+      <p class="note" id="bestline"></p>
+    </div>
+    <div class="bench" aria-hidden="true"><img src="assets/bia.webp" alt=""><img src="assets/lara.webp" alt=""><img src="assets/nina.webp" alt=""></div>
+  </div>
+</section>
+
+<section id="play" class="screen">
+  <header>
+    <h1>A Semana das Três<small id="chapname"></small></h1>
+    <div class="hud">
+      <span class="pill">Pontos <b id="score">0</b></span>
+      <span class="pill">Sequência <b id="streak">0</b></span>
+      <span class="pill" id="count"></span>
+      <button class="ghost" data-open="guide">Gramática</button>
+      <button class="ghost" id="mute" aria-pressed="false">Som: ligado</button>
+    </div>
+  </header>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="game">
+    <div class="stage"><img class="panel" id="panel" alt=""><span class="cap" id="cap"></span><span class="chap" id="chap"></span></div>
+    <div class="talk" id="talk">
+      <div class="who"><div class="por" id="por"></div><div><h2 id="name"></h2><p id="role"></p></div></div>
+      <div class="say" id="say"></div>
+      <div class="pt" id="pt"></div>
+      <div id="area"></div>
+      <div class="fb" id="fb"><h3 id="fbt"></h3><p id="fbp"></p></div>
+      <div class="acts" id="acts"></div>
+    </div>
+  </div>
+</section>
+
+<section id="end" class="screen">
+  <div class="ends">
+    <div>
+      <div class="stage"><img class="panel" src="assets/q09.webp" alt="As três amigas brindam com as xícaras"><span class="cap">Quadro 09 · Até semana que vem</span></div>
+      <p class="say" style="margin-top:16px">Lara: “Next Friday, same table?”<br>Bia e Nina: “Deal!”</p>
+    </div>
+    <div class="talk">
+      <h2 style="margin:0">Fim da semana!</h2>
+      <div class="big" id="final"></div>
+      <div class="cups" id="cups" aria-label=""></div>
+      <p id="verdict"></p>
+      <div id="meters"></div>
+      <h3>Para revisar</h3>
+      <ul class="miss" id="miss"></ul>
+      <div class="acts"><button class="btn" id="again">Jogar de novo</button><button class="ghost" data-open="guide">Gramática</button></div>
+    </div>
+  </div>
+</section>
+
+<dialog id="guide" aria-labelledby="gt">
+  <h2 id="gt">Guia rápido do passado</h2>
+  <div class="rules">
+    <div class="rule"><h3>Was / Were</h3><p><em>I, he, she, it</em> → was<br><em>you, we, they</em> → were</p><p>Negativa: wasn't / weren't<br>Pergunta: <em>Was she</em> tired? <em>Were you</em> scared?</p></div>
+    <div class="rule"><h3>Simple past regular</h3><p>+ed: work → worked<br>+d: arrive → arrived<br>consoante + y → ied: study → studied<br>CVC dobra: drop → dropped</p></div>
+    <div class="rule"><h3>Irregulares da história</h3><p>go → went · feel → felt · make → made · begin → began · see → saw · know → knew · have → had</p></div>
+    <div class="rule"><h3>Did (perguntas)</h3><p><em>Did</em> + sujeito + verbo base?<br>Did you rest? → Yes, I did. / No, I didn't.</p><p>Com wh-: When <em>did</em> you start?</p></div>
+    <div class="rule"><h3>Didn't (negativas)</h3><p>sujeito + <em>didn't</em> + verbo base<br>I didn't stay. ✓ &nbsp; I didn't stayed. ✗</p></div>
+    <div class="rule"><h3>Cuidado!</h3><p>Com o verbo to be não se usa did:<br>Did you be scared? ✗ → <em>Were</em> you scared? ✓</p></div>
+  </div>
+  <div class="acts"><button class="btn" id="closeg">Entendi</button></div>
+</dialog>
+
+</div>
+<script>
+{
+const P={bia:{n:'Bia',r:'Cabelo black, jaqueta lilás'},lara:{n:'Lara',r:'Rabo de cavalo, blusa coral'},nina:{n:'Nina',r:'Óculos redondos, blusa verde'},nar:{n:'Narrador',r:'Contando a história'}};
+const CH={1:'Capítulo 1 · A semana da Bia',2:'Capítulo 2 · A semana da Lara',3:'Capítulo 3 · A semana da Nina',4:'Final · Quiz da sexta'};
+const CAP={q01:'Quadro 01 · O reencontro',q02:'Quadro 02 · O susto da Bia',q03:'Quadro 03 · No hospital',q04:'Quadro 04 · Que alívio',q05:'Quadro 05 · O primeiro turno',q06:'Quadro 06 · O primeiro cappuccino',q07:'Quadro 07 · O primeiro dia de aula',q08:'Quadro 08 · Perdida no campus',q09:'Quadro 09 · Até semana que vem'};
+const TAGS={ww:'Was / Were',past:'Simple past (verbos)',did:'Did (perguntas e respostas)',dnt:"Didn't (negativas)"};
+// t: say | ch (choice, first option is correct) | ord (word order)
+const S=[
+{c:1,q:'q01',w:'nar',t:'say',x:'Friday night. Bia, Lara and Nina meet at their favorite café.',pt:'Sexta à noite. Bia, Lara e Nina se encontram no café favorito delas.'},
+{c:1,q:'q01',w:'bia',t:'ch',g:'ww',x:'Hi, girls! How ___ your week?',o:['was','were','did','is'],pt:'Oi, meninas! Como foi a semana de vocês?',y:'“Your week” é singular (= it), então usamos was.'},
+{c:1,q:'q02',w:'bia',t:'ch',g:'ww',x:'Well… my week ___ easy. It started with a scare.',o:["wasn't","weren't","didn't","don't"],pt:'Bom… minha semana não foi fácil. Começou com um susto.',y:'Negativa do to be no passado com sujeito singular: was not = wasn\'t.'},
+{c:1,q:'q02',w:'bia',t:'ch',g:'past',v:'go',x:'On Monday, I ___ to the hospital.',o:['went','goed','gone','did go'],pt:'Na segunda, eu fui parar no hospital.',y:'Go é irregular: go → went. “Gone” é o particípio (have gone).'},
+{c:1,q:'q03',w:'bia',t:'ch',g:'past',v:'feel',x:'I ___ sick, so I did some tests.',o:['felt','feeled','feel','fell'],pt:'Eu passei mal, então fiz uns exames.',y:'Feel → felt (irregular). Cuidado: “fell” é o passado de fall (cair).'},
+{c:1,q:'q03',w:'bia',t:'ch',g:'ww',x:'The nurses ___ really kind to me.',o:['were','was','did','are'],pt:'As enfermeiras foram muito gentis comigo.',y:'“The nurses” é plural (= they), então usamos were.'},
+{c:1,q:'q03',w:'bia',t:'ch',g:'dnt',v:'not stay',x:'But I ___ at the hospital overnight. I went home the same day.',o:["didn't stay","didn't stayed","wasn't stay","don't stayed"],pt:'Mas eu não dormi no hospital. Voltei pra casa no mesmo dia.',y:"Negativa no passado: didn't + verbo na forma base. Nunca “didn't stayed”."},
+{c:1,q:'q04',w:'nina',t:'ch',g:'ww',x:'What a scare! ___ you scared?',o:['Were','Was','Did','Do'],pt:'Que susto! Você ficou com medo?',y:'Pergunta com to be: inverta sujeito e verbo. Com you, sempre were.'},
+{c:1,q:'q04',w:'bia',t:'ch',g:'ww',x:"Yes, I ___. But I'm better now.",o:['was','were','did','am'],pt:'Fiquei, sim. Mas agora estou melhor.',y:'Resposta curta com I: Yes, I was.'},
+{c:1,q:'q04',w:'lara',t:'ord',g:'did',k:['Did','you','rest','on','the','weekend?'],pt:'Você descansou no fim de semana?',y:'Pergunta no passado: Did + sujeito + verbo base (rest, não rested).'},
+{c:1,q:'q04',w:'bia',t:'ch',g:'did',x:'Yes, I ___. I just wanted to rest.',o:['did','was','rested','do'],pt:'Descansei, sim. Eu só queria descansar.',y:'Para responder “Did you…?” repetimos o auxiliar: Yes, I did.'},
+{c:2,q:'q05',w:'nar',t:'say',x:'Then it was Lara\'s turn. She had big news.',pt:'Depois foi a vez da Lara. Ela tinha uma grande novidade.'},
+{c:2,q:'q05',w:'lara',t:'ch',g:'past',v:'start',x:'And guess what? I ___ working at a café!',o:['started','startted','start','did started'],pt:'E adivinhem? Eu comecei a trabalhar numa cafeteria!',y:'Verbo regular: start + ed = started. Só dobramos a consoante em palavras como drop → dropped.'},
+{c:2,q:'q05',w:'nina',t:'ch',g:'did',x:'Really? When ___ you start?',o:['did','were','was','do'],pt:'Sério? Quando você começou?',y:'Pergunta com wh-: When + did + sujeito + verbo base.'},
+{c:2,q:'q05',w:'lara',t:'ch',g:'ww',x:'On Tuesday. It ___ my first shift.',o:['was','were','did','is'],pt:'Na terça. Foi meu primeiro turno.',y:'It → was.'},
+{c:2,q:'q06',w:'lara',t:'ch',g:'past',v:'drop',x:'On my first order, I almost ___ the cappuccino!',o:['dropped','droped','drop','dropt'],pt:'No primeiro pedido, quase derrubei o cappuccino!',y:'Consoante + vogal + consoante (d-r-o-p): dobra a última letra → dropped.'},
+{c:2,q:'q06',w:'lara',t:'ch',g:'dnt',v:'not see',x:'Luckily, the customers ___ it.',o:["didn't see","didn't saw","weren't see","don't saw"],pt:'Por sorte, os clientes não viram.',y:"Didn't + verbo base: didn't see. O passado “saw” não aparece depois de didn't."},
+{c:2,q:'q06',w:'lara',t:'ch',g:'past',v:'make',x:'On the second try, I ___ it!',o:['made','maked','make','did'],pt:'Na segunda tentativa, consegui!',y:'Make → made (irregular). “I made it!” = Consegui!'},
+{c:2,q:'q06',w:'nina',t:'ord',g:'ww',k:['Were','you','nervous','at','work?'],pt:'Você ficou nervosa no trabalho?',y:'Pergunta com to be: Were + you + adjetivo. Sem did!'},
+{c:2,q:'q06',w:'lara',t:'ch',g:'ww',x:'Yes, I ___! But I loved it.',o:['was','were','did',"didn't"],pt:'Fiquei, sim! Mas eu amei.',y:'Resposta curta com I: Yes, I was.'},
+{c:3,q:'q07',w:'nar',t:'say',x:'Finally, Nina told her story.',pt:'Por fim, Nina contou a história dela.'},
+{c:3,q:'q07',w:'nina',t:'ch',g:'past',v:'begin',x:'I ___ college this week!',o:['began','begun','beginned','begin'],pt:'Eu comecei a faculdade esta semana!',y:'Begin → began (passado) → begun (particípio).'},
+{c:3,q:'q07',w:'nina',t:'ch',g:'ww',x:'My first mission ___ to find my classroom.',o:['was','were','did','had'],pt:'A primeira missão foi achar a minha sala.',y:'“My first mission” é singular → was.'},
+{c:3,q:'q08',w:'nina',t:'ch',g:'past',v:'enter',x:'I ___ the wrong building!',o:['entered','enterred','enter','entried'],pt:'Entrei no bloco errado!',y:'Regular: enter + ed = entered. A sílaba final não é tônica, então não dobra o r.'},
+{c:3,q:'q08',w:'nina',t:'ch',g:'ww',x:'All the buildings ___ so similar!',o:['were','was','did','are'],pt:'Todos os prédios eram tão parecidos!',y:'“All the buildings” é plural → were.'},
+{c:3,q:'q08',w:'nina',t:'ch',g:'dnt',v:'not know',x:'I ___ where to go, so I asked for help.',o:["didn't know","didn't knew","wasn't know","not knew"],pt:'Eu não sabia aonde ir, então pedi ajuda.',y:"Didn't + verbo base: didn't know."},
+{c:3,q:'q07',w:'lara',t:'ord',g:'ww',k:['Were','you','late','for','class?'],pt:'Você chegou atrasada na aula?',y:'Late é adjetivo, então a pergunta usa to be: Were you late?'},
+{c:3,q:'q07',w:'nina',t:'ch',g:'ww',x:'No, I ___. I arrived right on time!',o:["wasn't","weren't","didn't","don't"],pt:'Não. Cheguei bem na hora!',y:"Resposta curta negativa com I: No, I wasn't."},
+{c:4,q:'q09',w:'nar',t:'say',x:'The three friends laughed and toasted with their cups. Do you remember their week?',pt:'As três riram e brindaram com as xícaras. Você lembra da semana delas?'},
+{c:4,q:'q09',w:'nar',t:'ch',g:'did',x:'Did Bia stay at the hospital all week? — ___',o:["No, she didn't.","Yes, she did.","No, she wasn't.","No, she don't."],pt:'A Bia ficou no hospital a semana toda?',y:"Ela voltou para casa no mesmo dia. Pergunta com did → resposta com did/didn't."},
+{c:4,q:'q09',w:'nar',t:'ch',g:'ww',x:"Was Lara's first order easy? — ___",o:["No, it wasn't.","No, it didn't.","Yes, it was.","No, it weren't."],pt:'O primeiro pedido da Lara foi fácil?',y:"Ela quase derrubou o cappuccino. Pergunta com was → resposta com was/wasn't."},
+{c:4,q:'q09',w:'nar',t:'ch',g:'did',x:'Did Nina find her classroom? — ___',o:['Yes, she did.','Yes, she was.','No, she didn\'t.','Yes, she found.'],pt:'A Nina achou a sala dela?',y:'Ela pediu ajuda e chegou bem na hora: Yes, she did.'},
+{c:4,q:'q09',w:'nar',t:'ch',g:'ww',x:'Were the three friends happy at the end? — ___',o:['Yes, they were.','Yes, they did.','Yes, they was.',"No, they weren't."],pt:'As três amigas estavam felizes no final?',y:'They → were.'},
+{c:4,q:'q09',w:'bia',t:'ord',g:'did',k:['Did','you','have','a','good','week?'],pt:'E você, teve uma boa semana?',y:'Did + you + have (verbo base, não had).'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const TOTAL=S.filter(s=>s.t!=='say').length;
+const PRAISE=['Nice!','Exactly!','Well done!','Great!','Perfect!'];
+let st,sound=true,actx;
+function beep(ok){if(!sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;(ok?[660,880]:[220,170]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.1);g.gain.exponentialRampToValueAtTime(ok?.18:.08,t+i*.1+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.1+.18);o.connect(g).connect(actx.destination);o.start(t+i*.1);o.stop(t+i*.1+.2)})}catch(e){}}
+function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo(0,0)}
+function best(){try{return +localStorage.getItem('semana3-best')||0}catch(e){return 0}}
+function start(){st={i:0,score:0,streak:0,done:0,ok:0,tag:{ww:[0,0],past:[0,0],did:[0,0],dnt:[0,0]},miss:[]};show('play');render()}
+function hud(){$('score').textContent=st.score;$('streak').textContent=st.streak;$('count').textContent=`Pergunta ${Math.min(st.done+1,TOTAL)} de ${TOTAL}`;$('prog').style.width=(st.done/TOTAL*100)+'%'}
+function sentence(s,fill,cls){const g=fill?`<span class="gap ${cls}">${esc(fill)}</span>`:'<span class="gap">&nbsp;?&nbsp;</span>';return esc(s.x).replace('___',g)+(s.v?`<span class="verb">${esc(s.v)}</span>`:'')}
+function render(){
+  const s=S[st.i],p=P[s.w];st.locked=false;
+  const img=$('panel');if(img.dataset.q!==s.q){img.dataset.q=s.q;img.src=`assets/${s.q}.webp`;img.alt=CAP[s.q];img.style.animation='none';img.offsetWidth;img.style.animation=''}
+  $('cap').textContent=CAP[s.q];$('chap').textContent=CH[s.c].split(' · ')[1];$('chapname').textContent=CH[s.c];
+  $('por').className='por'+(s.w==='nar'?' nar':'');$('por').innerHTML=s.w==='nar'?'…':`<img src="assets/${s.w}.webp" alt="${p.n}">`;
+  $('name').textContent=p.n;$('role').textContent=s.t==='say'?p.r:(s.t==='ord'?'Monte a frase na ordem certa':'Escolha a palavra que completa a frase');
+  $('fb').className='fb';$('pt').textContent=s.pt;$('area').innerHTML='';$('acts').innerHTML='';
+  if(s.t==='say'){$('say').textContent=s.x;$('acts').innerHTML='<button class="btn" id="next">Continuar</button>';$('next').onclick=next;$('next').focus()}
+  else if(s.t==='ch'){
+    $('say').innerHTML=sentence(s);
+    st.order=shuf(s.o);
+    $('area').innerHTML='<div class="opts">'+st.order.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd>${esc(o)}</button>`).join('')+'</div>';
+    for(const b of $('area').querySelectorAll('.opt'))b.onclick=()=>pick(+b.dataset.i);
+    hintBtn();
+  } else {
+    $('say').innerHTML='<span style="color:var(--soft)">Toque nas palavras para formar a pergunta.</span>';
+    st.bank=shuf(s.k.map((w,i)=>i));if(st.bank.every((v,i)=>v===i))st.bank.reverse();st.placed=[];
+    $('area').innerHTML='<div class="line" id="line" aria-label="Sua frase"></div><div class="bank" id="bank"></div>';
+    drawOrd();hintBtn();
+    const c=document.createElement('button');c.className='btn';c.id='check';c.textContent='Verificar';c.disabled=true;c.onclick=checkOrd;$('acts').prepend(c);
+  }
+  hud();
+}
+function hintBtn(){const h=document.createElement('button');h.className='ghost';h.textContent='Dica (vale metade)';h.onclick=()=>{st.hint=true;h.disabled=true;$('fb').className='fb show';$('fbt').textContent='Dica: '+TAGS[S[st.i].g];$('fbp').textContent=RULE[S[st.i].g]};st.hint=false;$('acts').append(h)}
+const RULE={ww:'I/he/she/it → was · you/we/they → were. Com o verbo to be não usamos did.',past:'Regulares ganham -ed (com ajustes de grafia). Irregulares têm forma própria: go → went, make → made…',did:'Did + sujeito + verbo base? Respostas curtas: Yes, I did. / No, I didn\'t.',dnt:"Didn't + verbo na forma base (sem -ed, sem forma irregular)."};
+function drawOrd(){const s=S[st.i];
+  $('line').innerHTML=st.placed.map((k,j)=>`<button class="w" data-j="${j}">${esc(s.k[k])}</button>`).join('');
+  $('bank').innerHTML=st.bank.map(k=>`<button class="w${st.placed.includes(k)?' used':''}" data-k="${k}">${esc(s.k[k])}</button>`).join('');
+  if(st.locked)return;
+  for(const b of $('line').querySelectorAll('.w'))b.onclick=()=>{st.placed.splice(+b.dataset.j,1);drawOrd()};
+  for(const b of $('bank').querySelectorAll('.w'))b.onclick=()=>{if(!st.placed.includes(+b.dataset.k)){st.placed.push(+b.dataset.k);drawOrd()}};
+  const c=$('check');if(c)c.disabled=st.placed.length!==s.k.length;
+}
+function grade(ok,s,given,right){
+  st.locked=true;st.done++;st.tag[s.g][1]++;
+  if(ok){st.ok++;st.tag[s.g][0]++;st.streak++;st.score+=(st.hint?5:10)+(st.streak>=3?5:0)}
+  else{st.streak=0;st.miss.push({right,given,y:s.y})}
+  beep(ok);
+  $('fb').className='fb show '+(ok?'ok':'bad');
+  $('fbt').textContent=ok?PRAISE[Math.random()*PRAISE.length|0]+(st.streak>=3?` Sequência de ${st.streak}! +5`:''):'Quase! A resposta é: '+right;
+  $('fbp').textContent=s.y;
+  $('talk').classList.remove('shake','hop');void $('talk').offsetWidth;$('talk').classList.add(ok?'hop':'shake');
+  for(const b of $('acts').querySelectorAll('button'))b.remove();
+  const n=document.createElement('button');n.className='btn';n.id='next';n.textContent=st.i===S.length-1?'Ver resultado':'Próximo';n.onclick=next;$('acts').append(n);n.focus();
+  hud();
+}
+function pick(i){if(st.locked)return;const s=S[st.i],v=st.order[i],ok=v===s.o[0];
+  const bs=$('area').querySelectorAll('.opt');bs.forEach((b,j)=>{b.disabled=true;if(st.order[j]===s.o[0])b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+  $('say').innerHTML=sentence(s,s.o[0],ok?'ok':'bad');
+  grade(ok,s,s.x.replace('___',v),s.x.replace('___',s.o[0]));
+}
+function checkOrd(){const s=S[st.i],given=st.placed.map(k=>s.k[k]).join(' '),right=s.k.join(' '),ok=given===right;
+  st.locked=true;drawOrd();$('line').classList.add(ok?'ok':'bad');
+  $('say').innerHTML=`<span class="gap ${ok?'ok':'bad'}" style="text-align:left">${esc(right)}</span>`;
+  grade(ok,s,given,right);
+}
+function next(){if(st.i<S.length-1){st.i++;render()}else finish()}
+function finish(){
+  const pct=st.ok/TOTAL,stars=pct>=.9?5:pct>=.75?4:pct>=.55?3:pct>=.35?2:1;
+  let b=best();if(st.score>b){b=st.score;try{localStorage.setItem('semana3-best',b)}catch(e){}}
+  $('final').textContent=`${st.ok} / ${TOTAL}`;
+  $('cups').textContent='☕'.repeat(stars)+'·'.repeat(5-stars);$('cups').setAttribute('aria-label',`${stars} de 5 xícaras`);
+  $('verdict').textContent=`${st.score} pontos (recorde: ${b}). `+(stars>=4?'Você contou a semana das três como um nativo!':stars>=3?'Muito bem! Revise os pontos abaixo e tente de novo.':'Boa tentativa! Leia o guia de gramática e jogue mais uma vez.');
+  $('meters').innerHTML=Object.keys(TAGS).map(k=>{const[o,t]=st.tag[k];return `<div class="meter"><div>${TAGS[k]}<span style="all:unset">${o}/${t}</span></div><span><i style="width:${t?o/t*100:0}%"></i></span></div>`}).join('');
+  $('miss').innerHTML=st.miss.length?st.miss.map(m=>`<li><s>${esc(m.given)}</s><br><b>${esc(m.right)}</b><br>${esc(m.y)}</li>`).join(''):'<li>Nenhum erro. Perfeito!</li>';
+  show('end');
+}
+$('go').onclick=start;$('again').onclick=start;
+for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>$('guide').showModal();
+$('closeg').onclick=()=>$('guide').close();
+$('mute').onclick=()=>{sound=!sound;$('mute').textContent='Som: '+(sound?'ligado':'desligado');$('mute').setAttribute('aria-pressed',String(!sound))};
+document.addEventListener('keydown',e=>{if(!st||!$('play').classList.contains('on')||$('guide').open)return;const s=S[st.i];
+  if(s.t==='ch'&&!st.locked&&/^[1-4]$/.test(e.key))pick(+e.key-1);});
+{const b=best();if(b)$('bestline').textContent=`Seu recorde: ${b} pontos.`}
+}
+</script>
+</body>
+</html>
